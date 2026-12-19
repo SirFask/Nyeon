@@ -1,4 +1,41 @@
--- NYEON HUB - 3-BOX UI (PART 2/2)
+-- NYEON HUB - 3-BOX UI (UPDATED PART 1/2)
+local URL = "https://githubusercontent.com"
+local q = (syn and syn.queue_on_teleport) or queue_on_teleport or (fluxus and fluxus.queue_on_teleport)
+if q then q('loadstring(game:HttpGet("'..URL..'"))()') end
+
+local P, UIS, TS, L, RS, ST = game:GetService("Players"), game:GetService("UserInputService"), game:GetService("TweenService"), game:GetService("Lighting"), game:GetService("RunService"), game:GetService("Stats")
+local LP = P.LocalPlayer
+local Par = (gethui and gethui()) or game:GetService("CoreGui")
+if Par:FindFirstChild("NyeonGUI") then Par.NyeonGUI:Destroy() end
+
+local Gui = Instance.new("ScreenGui", Par); Gui.Name = "NyeonGUI"; Gui.ResetOnSpawn = false; Gui.IgnoreGuiInset = true
+local function UI(c, p, par) local o = Instance.new(c); for k, v in pairs(p) do o[k] = v end; if par then o.Parent = par end; return o end
+
+local function Notify(t, m)
+    local nf = UI("Frame", {Size=UDim2.new(0,165,0,36), Position=UDim2.new(1,10,1,-44), BackgroundColor3=Color3.fromRGB(20,23,29), ZIndex=10}, Gui)
+    UI("UICorner", {CornerRadius=UDim.new(0,5)}, nf); UI("UIStroke", {Color=Color3.fromRGB(37,99,235)}, nf)
+    UI("TextLabel", {Size=UDim2.new(1,-8,0,15), Position=UDim2.new(0,4,0,2), BackgroundTransparency=1, Text=t, TextColor3=Color3.new(1,1,1), Font=Enum.Font.GothamBold, TextSize=10, TextXAlignment=0, TextTruncate=1}, nf)
+    UI("TextLabel", {Size=UDim2.new(1,-8,0,15), Position=UDim2.new(0,4,0,17), BackgroundTransparency=1, Text=m, TextColor3=Color3.fromRGB(180,185,195), Font=Enum.Font.Gotham, TextSize=9, TextXAlignment=0, TextTruncate=1}, nf)
+    TS:Create(nf, TweenInfo.new(0.25), {Position=UDim2.new(1,-172,1,-44)}):Play(); task.delay(2.5, function() if nf then nf:Destroy() end end)
+end
+
+local W, H = 430, 215
+local Main = UI("Frame", {Size=UDim2.new(0,W,0,H), Position=UDim2.new(0.5,0,0.5,0), AnchorPoint=Vector2.new(0.5,0.5), BackgroundColor3=Color3.fromRGB(13,15,19), Active=true, Draggable=true, ClipsDescendants=true}, Gui)
+UI("UICorner", {CornerRadius=UDim.new(0,7)}, Main); UI("UIStroke", {Color=Color3.fromRGB(45,50,60)}, Main)
+
+local Sc = UI("UIScale", {Scale=1}, Main)
+local function Fit() local v = Gui.AbsoluteSize; if v.X > 0 then Sc.Scale = math.clamp(math.min((v.X-24)/W, (v.Y-24)/H), 0.45, 1) end end
+Fit(); Gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(Fit)
+
+local Top = UI("Frame", {Size=UDim2.new(1,0,0,25), BackgroundColor3=Color3.fromRGB(22,25,31), BorderSizePixel=0}, Main)
+UI("TextLabel", {Size=UDim2.new(1,-56,1,0), Position=UDim2.new(0,8,0,0), BackgroundTransparency=1, Text="NYEON HUB | 3-BOX PRO", TextColor3=Color3.new(1,1,1), Font=Enum.Font.GothamBold, TextSize=11, TextXAlignment=0}, Top)
+
+local min = false
+local MinB = UI("TextButton", {Size=UDim2.new(0,25,0,25), Position=UDim2.new(1,-50,0,0), BackgroundTransparency=1, Text="-", TextColor3=Color3.new(1,1,1), Font=Enum.Font.GothamBold, TextSize=14}, Top)
+MinB.MouseButton1Click:Connect(function() min = not min; MinB.Text = min and "+" or "-"; TS:Create(Main, TweenInfo.new(0.2), {Size=UDim2.new(0,W,0,min and 25 or H)}):Play() end)
+UI("TextButton", {Size=UDim2.new(0,25,0,25), Position=UDim2.new(1,-25,0,0), BackgroundTransparency=1, Text="X", TextColor3=Color3.fromRGB(220,85,85), Font=Enum.Font.GothamBold, TextSize=11}, Top).MouseButton1Click:Connect(function() Gui:Destroy() end)
+UIS.InputBegan:Connect(function(i, g) if not g and i.KeyCode == Enum.KeyCode.RightControl then Main.Visible = not Main.Visible end end)
+-- NYEON HUB - 3-BOX UI (UPDATED PART 2/2)
 local Ctn = UI("Frame", {Size=UDim2.new(1,-10,1,-32), Position=UDim2.new(0,5,0,28), BackgroundTransparency=1}, Main)
 local function MakeBox(s, p, scr)
     local b = UI("Frame", {Size=s, Position=p, BackgroundColor3=Color3.fromRGB(19,22,27), ClipsDescendants=true}, Ctn)
@@ -63,7 +100,7 @@ Toggle(T3, "ซูมไกล MaxZoom", function(s) LP.CameraMaxZoomDistance = 
 Btn(T3, "ลดภาพลื่น (Low GFX)", function() for _, v in ipairs(workspace:GetDescendants()) do if v:IsA("BasePart") then v.Material = Enum.Material.SmoothPlastic elseif v:IsA("Decal") or v:IsA("Texture") then v:Destroy() end end; Notify("GFX", "ปรับภาพลื่นแล้ว") end)
 
 Btn(T4, "รีจอยเซิร์ฟเวอร์", function() game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, game.JobId, LP) end)
-Btn(T4, "รีโหลด UI (Reload)", function() loadstring(game:HttpGet(URL))() end)
+Btn(T4, "รีโหลด UI (Reload)", function() loadstring(game:HttpGet(URL.."?t="..os.time()))() end)
 Btn(T4, "คัดลอก JobId", function() if setclipboard then setclipboard(game.JobId); Notify("สำเร็จ", "คัดลอกแล้ว") end end)
 
 local Stat = UI("TextLabel", {Size=UDim2.new(1,0,0,20), BackgroundColor3=Color3.fromRGB(26,29,36), Text="FPS: 60 | Ping: 0", TextColor3=Color3.fromRGB(130,180,255), Font=Enum.Font.GothamBold, TextSize=9}, B3); UI("UICorner", {CornerRadius=UDim.new(0,4)}, Stat)
@@ -72,3 +109,4 @@ task.spawn(function() local f = 0; RS.RenderStepped:Connect(function() f += 1 en
 Input(B3, "ความเร็ววิ่ง", "เช่น 100", function(v) local n = tonumber(v); if n then walkV = n; Notify("ความเร็ว", "ตั้งค่า = "..n) end end)
 Input(B3, "พลังกระโดด", "เช่น 120", function(v) local n = tonumber(v); if n then jumpV = n; Notify("กระโดด", "ตั้งค่า = "..n) end end)
 Input(B3, "แรงโน้มถ่วง", "ปกติ 196.2", function(v) local n = tonumber(v); if n then workspace.Gravity = n; Notify("Gravity", "ตั้งค่า = "..n) end end)
+Notify("NYEON HUB พร้อมใช้งาน!", "กด RightControl เพื่อซ่อน")
