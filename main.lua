@@ -1,7 +1,7 @@
--- NYEON HUB - 3-BOX UI (AUTO CACHE-BUSTING)
+-- NYEON HUB - 3-BOX UI (FIXED)
 local BASE_URL = "https://raw.githubusercontent.com/SirFask/Nyeon/refs/heads/main/main.lua"
 local q = (syn and syn.queue_on_teleport) or queue_on_teleport or (fluxus and fluxus.queue_on_teleport)
-if q then q('loadstring(game:HttpGet("'..BASE_URL..'?t="..os.time()))()') end
+if q then q('loadstring(game:HttpGet("'..BASE_URL..'"))()') end
 
 local Players, UIS, TS = game:GetService("Players"), game:GetService("UserInputService"), game:GetService("TweenService")
 local Lighting, RunService, Stats = game:GetService("Lighting"), game:GetService("RunService"), game:GetService("Stats")
