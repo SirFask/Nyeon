@@ -1,7 +1,7 @@
--- NYEON HUB - 3-BOX UI (COMPACT)
-local RAW_URL = "https://githubusercontent.com"
+-- NYEON HUB - 3-BOX UI (AUTO CACHE-BUSTING)
+local BASE_URL = "https://raw.githubusercontent.com/SirFask/Nyeon/refs/heads/main/main.lua"
 local q = (syn and syn.queue_on_teleport) or queue_on_teleport or (fluxus and fluxus.queue_on_teleport)
-if q then q('loadstring(game:HttpGet("'..RAW_URL..'"))()') end
+if q then q('loadstring(game:HttpGet("'..BASE_URL..'?t="..os.time()))()') end
 
 local Players, UIS, TS = game:GetService("Players"), game:GetService("UserInputService"), game:GetService("TweenService")
 local Lighting, RunService, Stats = game:GetService("Lighting"), game:GetService("RunService"), game:GetService("Stats")
@@ -115,4 +115,3 @@ task.spawn(function() local f = 0; RunService.RenderStepped:Connect(function() f
 
 Input(B3, "ความเร็ววิ่ง", "เช่น 100", function(v) local n = tonumber(v); if n then walkV = n Notify("ความเร็ว", "ตั้งค่า = "..n) end end)
 Input(B3, "พลังกระโดด", "เช่น 120", function(v) local n = tonumber(v); if n then jumpV = n Notify("กระโดด", "ตั้งค่า = "..n) end end)
-Notify("NYEON HUB พร้อมใช้งาน!", "กด RightControl เพื่อซ่อน")
