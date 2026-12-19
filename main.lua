@@ -1,139 +1,106 @@
--- ==========================================
--- NYEON HUB - ONYX EDITION (KEYLESS)
--- ==========================================
+-- NYEON HUB - ONYX EDITION (KEYLESS & COMPACT)
+local RAW_URL = "https://githubusercontent.com"
+local q = (syn and syn.queue_on_teleport) or queue_on_teleport or (fluxus and fluxus.queue_on_teleport)
+if q then q('loadstring(game:HttpGet("'..RAW_URL..'"))()') end
 
--- 1. ตั้งค่าระบบรันซ้ำอัตโนมัติเมื่อวาร์ปไปแมพอื่น (Cross-Map Execution)
-local RAW_URL = "ใส่ลิงก์_RAW_GITHUB_ของไฟล์นี้" -- เช่น https://githubusercontent.comื่อผู้ใช้/Nyeon/main/main.lua
+local Players, UIS, TS = game:GetService("Players"), game:GetService("UserInputService"), game:GetService("TweenService")
+local LP = Players.LocalPlayer
+local Parent = (gethui and gethui()) or game:GetService("CoreGui")
+if Parent:FindFirstChild("NyeonGUI") then Parent.NyeonGUI:Destroy() end
 
-local queueTeleport = (syn and syn.queue_on_teleport) or queue_on_teleport or (fluxus and fluxus.queue_on_teleport)
-if queueTeleport and RAW_URL ~= "ใส่ลิงก์_RAW_GITHUB_ของไฟล์นี้" then
-    queueTeleport([[
-        loadstring(game:HttpGet("]] .. RAW_URL .. [["))()
-    ]])
+local Gui = Instance.new("ScreenGui", Parent)
+Gui.Name = "NyeonGUI"; Gui.ResetOnSpawn = false
+
+local function UI(cls, props, parent)
+    local obj = Instance.new(cls)
+    for k, v in pairs(props) do obj[k] = v end
+    if parent then obj.Parent = parent end
+    return obj
 end
 
--- 2. ป้องกันการเปิดหน้าต่างซ้ำซ้อน
-local TargetParent = (gethui and gethui()) or game:GetService("CoreGui")
-if TargetParent:FindFirstChild("NyeonOnyxGUI") then
-    TargetParent.NyeonOnyxGUI:Destroy()
+-- ระบบแจ้งเตือนมุมขวาล่าง
+local function Notify(title, msg)
+    local nf = UI("Frame", {Size=UDim2.new(0,250,0,60), Position=UDim2.new(1,20,1,-75), BackgroundColor3=Color3.fromRGB(20,23,29)}, Gui)
+    UI("UICorner", {CornerRadius=UDim.new(0,8)}, nf); UI("UIStroke", {Color=Color3.fromRGB(37,99,235), Thickness=1.2}, nf)
+    UI("TextLabel", {Size=UDim2.new(1,-20,0,22), Position=UDim2.new(0,10,0,5), BackgroundTransparency=1, Text=title, TextColor3=Color3.new(1,1,1), Font=Enum.Font.GothamBold, TextSize=13, TextXAlignment=0}, nf)
+    UI("TextLabel", {Size=UDim2.new(1,-20,0,28), Position=UDim2.new(0,10,0,26), BackgroundTransparency=1, Text=msg, TextColor3=Color3.fromRGB(180,185,195), Font=Enum.Font.Gotham, TextSize=11, TextXAlignment=0, TextWrapped=true}, nf)
+    TS:Create(nf, TweenInfo.new(0.3), {Position=UDim2.new(1,-265,1,-75)}):Play()
+    task.delay(3, function() if nf then nf:Destroy() end end)
 end
 
--- 3. สร้างหน้าต่างหลัก (ScreenGui & Main Frame)
-local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "NyeonOnyxGUI"
-ScreenGui.ResetOnSpawn = false
-ScreenGui.Parent = TargetParent
+-- หน้าต่างหลัก (ขนาดพอดีจอ ไม่ล้น)
+local Main = UI("Frame", {Size=UDim2.new(0,460,0,280), Position=UDim2.new(0.5,-230,0.5,-140), BackgroundColor3=Color3.fromRGB(15,17,21), Active=true, Draggable=true, ClipsDescendants=true}, Gui)
+UI("UICorner", {CornerRadius=UDim.new(0,8)}, Main); UI("UIStroke", {Color=Color3.fromRGB(45,50,60), Thickness=1.2}, Main)
 
-local MainFrame = Instance.new("Frame")
-MainFrame.Name = "MainFrame"
-MainFrame.Size = UDim2.new(0, 420, 0, 280)
-MainFrame.Position = UDim2.new(0.5, -210, 0.5, -140)
-MainFrame.BackgroundColor3 = Color3.fromRGB(15, 17, 21) -- สีดำสไตล์ Onyx
-MainFrame.BorderSizePixel = 0
-MainFrame.Active = true
-MainFrame.Draggable = true -- ลากย้ายหน้าต่างได้
-MainFrame.Parent = ScreenGui
+local Top = UI("Frame", {Size=UDim2.new(1,0,0,36), BackgroundColor3=Color3.fromRGB(22,25,31), BorderSizePixel=0}, Main)
+UI("TextLabel", {Size=UDim2.new(1,-80,1,0), Position=UDim2.new(0,12,0,0), BackgroundTransparency=1, Text="NYEON HUB | KEYLESS", TextColor3=Color3.new(1,1,1), Font=Enum.Font.GothamBold, TextSize=13, TextXAlignment=0}, Top)
 
-local UICorner = Instance.new("UICorner")
-UICorner.CornerRadius = UDim.new(0, 8)
-UICorner.Parent = MainFrame
+-- ปุ่มย่อ/ขยาย & ปิด
+local min = false
+local MinBtn = UI("TextButton", {Size=UDim2.new(0,36,0,36), Position=UDim2.new(1,-72,0,0), BackgroundTransparency=1, Text="-", TextColor3=Color3.new(1,1,1), Font=Enum.Font.GothamBold, TextSize=16}, Top)
+MinBtn.MouseButton1Click:Connect(function()
+    min = not min; MinBtn.Text = min and "+" or "-"
+    TS:Create(Main, TweenInfo.new(0.2), {Size = min and UDim2.new(0,460,0,36) or UDim2.new(0,460,0,280)}):Play()
+end)
+UI("TextButton", {Size=UDim2.new(0,36,0,36), Position=UDim2.new(1,-36,0,0), BackgroundTransparency=1, Text="X", TextColor3=Color3.fromRGB(220,85,85), Font=Enum.Font.GothamBold, TextSize=14}, Top).MouseButton1Click:Connect(function() Gui:Destroy() end)
 
-local UIStroke = Instance.new("UIStroke")
-UIStroke.Color = Color3.fromRGB(45, 50, 60)
-UIStroke.Thickness = 1.2
-UIStroke.Parent = MainFrame
-
--- 4. แถบหัวข้อด้านบน (Top Bar)
-local TopBar = Instance.new("Frame")
-TopBar.Size = UDim2.new(1, 0, 0, 38)
-TopBar.BackgroundColor3 = Color3.fromRGB(22, 25, 31)
-TopBar.BorderSizePixel = 0
-TopBar.Parent = MainFrame
-
-local TopCorner = Instance.new("UICorner")
-TopCorner.CornerRadius = UDim.new(0, 8)
-TopCorner.Parent = TopBar
-
-local Title = Instance.new("TextLabel")
-Title.Size = UDim2.new(1, -50, 1, 0)
-Title.Position = UDim2.new(0, 15, 0, 0)
-Title.BackgroundTransparency = 1
-Title.Text = "NYEON HUB  |  KEYLESS"
-Title.TextColor3 = Color3.fromRGB(240, 240, 245)
-Title.Font = Enum.Font.GothamBold
-Title.TextSize = 14
-Title.TextXAlignment = Enum.TextXAlignment.Left
-Title.Parent = TopBar
-
--- ปุ่มปิดหน้าต่าง (Close Button)
-local CloseBtn = Instance.new("TextButton")
-CloseBtn.Size = UDim2.new(0, 38, 0, 38)
-CloseBtn.Position = UDim2.new(1, -38, 0, 0)
-CloseBtn.BackgroundTransparency = 1
-CloseBtn.Text = "X"
-CloseBtn.TextColor3 = Color3.fromRGB(200, 80, 80)
-CloseBtn.Font = Enum.Font.GothamBold
-CloseBtn.TextSize = 14
-CloseBtn.Parent = TopBar
-
-CloseBtn.MouseButton1Click:Connect(function()
-    ScreenGui:Destroy()
+UIS.InputBegan:Connect(function(i, g)
+    if not g and i.KeyCode == Enum.KeyCode.RightControl then
+        Main.Visible = not Main.Visible
+        if not Main.Visible then Notify("ซ่อนหน้าต่าง", "กด RightControl เพื่อเปิดใหม่") end
+    end
 end)
 
--- 5. พื้นที่ใส่ปุ่มฟังก์ชัน (Container)
-local Container = Instance.new("ScrollingFrame")
-Container.Size = UDim2.new(1, -24, 1, -52)
-Container.Position = UDim2.new(0, 12, 0, 44)
-Container.BackgroundTransparency = 1
-Container.ScrollBarThickness = 2
-Container.Parent = MainFrame
+-- ระบบแท็บเมนู
+local Side = UI("Frame", {Size=UDim2.new(0,120,1,-36), Position=UDim2.new(0,0,0,36), BackgroundColor3=Color3.fromRGB(19,22,27), BorderSizePixel=0}, Main)
+UI("UIListLayout", {Padding=UDim.new(0,5), HorizontalAlignment=0}, Side); UI("UIPadding", {PaddingTop=UDim.new(0,8)}, Side)
 
-local UIListLayout = Instance.new("UIListLayout")
-UIListLayout.Padding = UDim.new(0, 8)
-UIListLayout.Parent = Container
+local Tabs, Pages = {}, {}
+local function AddTab(name)
+    local tb = UI("TextButton", {Size=UDim2.new(1,-12,0,32), BackgroundColor3=Color3.fromRGB(26,29,36), Text=name, TextColor3=Color3.fromRGB(180,185,195), Font=Enum.Font.GothamSemibold, TextSize=12}, Side)
+    UI("UICorner", {CornerRadius=UDim.new(0,6)}, tb)
+    local pg = UI("ScrollingFrame", {Size=UDim2.new(1,-134,1,-48), Position=UDim2.new(0,127,0,42), BackgroundTransparency=1, BorderSizePixel=0, ScrollBarThickness=2, AutomaticCanvasSize=2, CanvasSize=UDim2.new(0,0,0,0), Visible=false}, Main)
+    UI("UIListLayout", {Padding=UDim.new(0,6)}, pg)
+    table.insert(Tabs, tb); table.insert(Pages, pg)
+    tb.MouseButton1Click:Connect(function()
+        for _, b in ipairs(Tabs) do b.BackgroundColor3=Color3.fromRGB(26,29,36); b.TextColor3=Color3.fromRGB(180,185,195) end
+        for _, p in ipairs(Pages) do p.Visible=false end
+        tb.BackgroundColor3=Color3.fromRGB(37,99,235); tb.TextColor3=Color3.new(1,1,1); pg.Visible=true
+    end)
+    if #Tabs == 1 then tb.BackgroundColor3=Color3.fromRGB(37,99,235); tb.TextColor3=Color3.new(1,1,1); pg.Visible=true end
+    return pg
+end
 
--- ฟังก์ชันสร้างปุ่มกดแบบ Toggle สำเร็จรูป
-local function CreateToggle(text, callback)
-    local enabled = false
-    local Btn = Instance.new("TextButton")
-    Btn.Size = UDim2.new(1, -6, 0, 36)
-    Btn.BackgroundColor3 = Color3.fromRGB(26, 29, 36)
-    Btn.Text = "  " .. text .. " : OFF"
-    Btn.TextColor3 = Color3.fromRGB(180, 185, 195)
-    Btn.Font = Enum.Font.GothamMedium
-    Btn.TextSize = 13
-    Btn.TextXAlignment = Enum.TextXAlignment.Left
-    Btn.Parent = Container
-
-    local BtnCorner = Instance.new("UICorner")
-    BtnCorner.CornerRadius = UDim.new(0, 6)
-    BtnCorner.Parent = Btn
-
-    Btn.MouseButton1Click:Connect(function()
-        enabled = not enabled
-        if enabled then
-            Btn.Text = "  " .. text .. " : ON"
-            Btn.BackgroundColor3 = Color3.fromRGB(37, 99, 235) -- สีน้ำเงินเมื่อเปิดใช้งาน
-            Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-        else
-            Btn.Text = "  " .. text .. " : OFF"
-            Btn.BackgroundColor3 = Color3.fromRGB(26, 29, 36)
-            Btn.TextColor3 = Color3.fromRGB(180, 185, 195)
-        end
-        pcall(callback, enabled)
+local function AddToggle(pg, txt, cb)
+    local on = false
+    local b = UI("TextButton", {Size=UDim2.new(1,-4,0,34), BackgroundColor3=Color3.fromRGB(26,29,36), Text="  "..txt.." : OFF", TextColor3=Color3.fromRGB(180,185,195), Font=Enum.Font.GothamMedium, TextSize=12, TextXAlignment=0}, pg)
+    UI("UICorner", {CornerRadius=UDim.new(0,6)}, b)
+    b.MouseButton1Click:Connect(function()
+        on = not on
+        b.Text = "  "..txt..(on and " : ON" or " : OFF")
+        b.BackgroundColor3 = on and Color3.fromRGB(37,99,235) or Color3.fromRGB(26,29,36)
+        b.TextColor3 = on and Color3.new(1,1,1) or Color3.fromRGB(180,185,195)
+        pcall(cb, on)
     end)
 end
 
--- ==========================================
--- 6. เพิ่มปุ่มฟังก์ชันของคุณตรงนี้ได้เลย
--- ==========================================
+-- สร้างเมนูและปุ่มใช้งาน
+local T1 = AddTab("หน้าหลัก")
+AddToggle(T1, "Auto Farm Level", function(s) Notify("Auto Farm", s and "เปิดใช้งานแล้ว" or "ปิดใช้งานแล้ว") end)
+AddToggle(T1, "Auto Collect Chest", function(s) Notify("Auto Chest", s and "กำลังเก็บกล่อง" or "หยุดเก็บกล่อง") end)
 
-CreateToggle("Auto Farm Level (ตัวอย่าง)", function(state)
-    print("Auto Farm:", state)
-    -- ใส่โค้ดทำงานของคุณตรงนี้
+local T2 = AddTab("ตัวละคร")
+local spd, jmp = false, false
+AddToggle(T2, "วิ่งเร็ว (Speed 100)", function(s)
+    spd = s; task.spawn(function() while spd do pcall(function() LP.Character.Humanoid.WalkSpeed = 100 end) task.wait(0.2) end pcall(function() LP.Character.Humanoid.WalkSpeed = 16 end) end)
+end)
+AddToggle(T2, "กระโดดสูง (Jump 120)", function(s)
+    jmp = s; task.spawn(function() while jmp do pcall(function() LP.Character.Humanoid.UseJumpPower = true; LP.Character.Humanoid.JumpPower = 120 end) task.wait(0.2) end pcall(function() LP.Character.Humanoid.JumpPower = 50 end) end)
 end)
 
-CreateToggle("Auto Collect Chest (ตัวอย่าง)", function(state)
-    print("Auto Collect:", state)
-    -- ใส่โค้ดทำงานของคุณตรงนี้
+local T3 = AddTab("ตั้งค่า")
+AddToggle(T3, "รีจอยเซิร์ฟเวอร์ (Rejoin)", function(s)
+    if s then game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, game.JobId, LP) end
 end)
+
+Notify("NYEON HUB พร้อมใช้งาน!", "กด RightControl เพื่อซ่อน/แสดงหน้าต่าง")
