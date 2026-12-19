@@ -1,7 +1,7 @@
 -- NYEON HUB - 3-BOX UI (UPDATED PART 1/2)
-local URL = "https://githubusercontent.com"
+local URL = "https://raw.".."https://githubusercontent.com"
 local q = (syn and syn.queue_on_teleport) or queue_on_teleport or (fluxus and fluxus.queue_on_teleport)
-if q then q('loadstring(game:HttpGet("'..URL..'"))()') end
+if q then q('loadstring(game:HttpGet("'..URL..'?t="..os.time()))()') end
 
 local P, UIS, TS, L, RS, ST = game:GetService("Players"), game:GetService("UserInputService"), game:GetService("TweenService"), game:GetService("Lighting"), game:GetService("RunService"), game:GetService("Stats")
 local LP = P.LocalPlayer
