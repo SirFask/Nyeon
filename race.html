@@ -1,0 +1,56 @@
+<!DOCTYPE html><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ทำเผ่า V1-V4 - NYNON SHOP</title><style>
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes spin{to{--a:360deg}}
+@keyframes snow{0%{transform:translateY(-10vh) rotate(0deg);opacity:0}15%{opacity:.85}85%{opacity:.85}100%{transform:translateY(105vh) rotate(360deg);opacity:0}}
+:root{--bg:linear-gradient(135deg,#fff1f2,#f5f3ff);--sf:#ffffffeb;--cr:#e11d48;--tx:#3b0764}.dk{--bg:linear-gradient(135deg,#2a121d,#1e1433);--sf:#26172eeb;--cr:#fb7185;--tx:#f3e8ff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden}
+nav{background:var(--sf);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:8;backdrop-filter:blur(8px);border-bottom:1px solid #f0abfc44}
+main{max-width:750px;margin:14px auto;padding:0 14px 30px;display:grid;gap:12px;position:relative;z-index:2}
+.g{border-radius:16px;padding:15px;border:2px solid transparent;background:linear-gradient(var(--sf),var(--sf)) padding-box,conic-gradient(from var(--a),#fecdd3,#e9d5ff,#f43f5e,#c084fc,#fecdd3) border-box;animation:spin 3s linear infinite;box-shadow:0 4px 20px rgba(244,63,94,.18)}
+.sec-t{color:var(--cr);font-weight:bold;font-size:13.5px;display:block;margin:10px 0 6px}.sec-t:first-child{margin-top:0}
+.btn{padding:10px 12px;border-radius:12px;border:1.5px solid #f0abfc88;background:var(--sf);color:var(--tx);text-decoration:none;font-size:12.5px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.3}
+.btn:hover{border-color:#f43f5e;box-shadow:0 0 12px rgba(244,63,94,.35)}
+.p{background:linear-gradient(90deg,#f43f5e,#a855f7);color:#fff;border:none;font-weight:bold;box-shadow:0 0 15px rgba(244,63,94,.55)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}
+.ck-g{display:grid;gap:8px}.ck-b{justify-content:flex-start;text-align:left;padding:10px 14px}
+.inp{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid #f0abfc88;background:var(--sf);color:var(--tx);margin-top:8px;font-size:13px;outline:none}.inp:focus{border-color:#f43f5e;box-shadow:0 0 12px rgba(244,63,94,.35)}
+.info{background:rgba(244,63,94,.1);border:1px solid #f0abfc66;padding:12px;border-radius:12px;margin:10px 0;font-size:13px;line-height:1.6}
+.rc-pv{margin:10px 0;text-align:center}.rc-pv img{width:100%;max-width:300px;border-radius:12px;box-shadow:0 0 18px rgba(244,63,94,.4)}
+.wait-box{padding:22px;border-radius:12px;border:1.5px dashed #f0abfc;font-size:12.5px;font-weight:bold;opacity:.8;background:rgba(244,63,94,.06)}
+.pop{position:fixed;inset:0;background:#1e143388;backdrop-filter:blur(4px);display:none;place-items:center;padding:16px;z-index:9}.pop.on{display:grid}.box{max-width:320px;width:100%;text-align:center;font-size:13px}
+#snw{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.flk{position:absolute;top:-10%;color:#fff;text-shadow:0 0 8px #f43f5e,0 0 12px #c084fc;user-select:none;animation:snow linear infinite}
+</style>
+<div id="snw"></div>
+<nav><a href="index.html" class="btn" style="padding:6px 10px">← หน้าหลัก</a><b style="color:var(--cr)">🧬 ทำเผ่า V1-V4</b><div style="display:flex;gap:6px"><button class="btn" style="padding:6px 10px" onclick="localStorage.ny_dk=document.body.classList.toggle('dk')?'1':''">🌙</button><a href="order.html" class="btn p" style="padding:6px 10px" onclick="if(!localStorage.ny_u&&localStorage.ny_adm!=='1'){lk();return false}">🛒 <span id="cn">0</span></a></div></nav>
+<main>
+  <div class="g" style="font-size:12px;line-height:1.6"><b style="color:var(--cr);font-size:14px">🧬 เงื่อนไขบริการรับทำเผ่า V1 - V4</b><br>• <b>ทำเผ่า V4 (15฿/เทียร์):</b> จำกัดสูงสุด 2 เทียร์/วัน (ทางร้านมีตัวช่วยลง Trial ให้ครบ)<br>• <b>หาเผ่า V1:</b> เฉพาะเผ่ามังกร (Draco V1) ต้องทำเควสโดโจเสร็จแล้วเท่านั้น<br><span style="color:var(--cr)">⚠️ กรุณาปิด 2FA และห้ามเข้าเกมแทรกขณะสถานะกำลังดำเนินการ</span></div>
+  <div class="g">
+    <span class="sec-t">1. เลือกประเภทงานทำเผ่า</span>
+    <div class="cg" id="sv"></div>
+    <div id="ex"></div>
+    <div class="rc-pv" id="pv"></div>
+    <span class="sec-t">2. เช็กความพร้อมไอดี</span>
+    <div class="ck-g" id="ck"></div>
+    <input id="nt" class="inp" placeholder="💬 หมายเหตุถึงแอดมิน (เช่น มีฟันเฟืองแล้ว / ฝากฟาร์มเงินม่วง)">
+    <div id="inf" class="info"></div>
+    <button class="btn p" style="width:100%;font-size:14.5px;padding:12px" onclick="go()">+ ใส่ตะกร้าทำเผ่า</button>
+  </div>
+</main>
+<div id="pp" class="pop" onclick="this.classList.remove('on')"><div class="g box" onclick="event.stopPropagation()"><b id="pt" style="color:var(--cr);font-size:15px"></b><p id="pm" style="margin:10px 0"></p><div id="pb"></div></div></div>
+<script>
+if(localStorage.ny_dk==='1')document.body.classList.add('dk');
+for(let i=0;i<22;i++){let s=document.createElement('div');s.className='flk';s.textContent='❄';s.style.left=Math.random()*100+'%';s.style.fontSize=(10+Math.random()*12)+'px';s.style.animationDuration=(6+Math.random()*7)+'s';s.style.animationDelay=(-Math.random()*10)+'s';snw.appendChild(s)}
+let C=JSON.parse(localStorage.ny_c||'[]'),si=0,ri=0,ti=1,vi=0,ci=0;cn.textContent=C.length;
+const SV=['🧬 ทำเผ่า V4 (15฿/เทียร์)','⚡ ทำเผ่า V2 - V3 (15฿)','⚙️ หาฟันเฟือง Mirage (25฿)','🥚 หาเผ่าเริ่มต้น V1'],RC=['🧑 มนุษย์','👼 สกาย','🐰 มิ้งค์','🦈 ปลา','🤖 ไซบอร์ก','🧛 กูล','🐉 มังกร'],RC_IMG=['race-human','race-angel','race-mink','race-shark','race-cyborg','race-ghoul','race-draco'],V1=[['🤖 ไซบอร์ก V1',10,'race-cyborg'],['🧛 กูล V1',10,'race-ghoul'],['🐉 มังกร V1 (ผ่านโดโจ)',30,'race-draco']],CK=['มีเงินม่วงพร้อมแล้ว (เริ่มทำทันที)','ผ่านเควสโดโจแล้ว (กรณีทำเผ่ามังกร)','เงินม่วงยังไม่พอ (ฝากแอดมินฟาร์มเพิ่ม)'];
+const lk=()=>{pt.textContent='🔒 กรุณาเข้าสู่ระบบก่อน';pm.textContent='สมัครสมาชิกหรือเข้าสู่ระบบเพื่อสั่งซื้อ';pb.innerHTML='<a href="login.html" class="btn p" style="width:100%">👤 ไปหน้าสมัคร / เข้าสู่ระบบ</a>';pp.classList.add('on')};
+function get(){if(si===0)return[`ทำเผ่า ${RC[ri]} V4 (${ti} เทียร์)`,ti*15,`ใช้เวลาประมาณ ${Math.ceil(ti/2)} วัน (สูงสุด 2 เทียร์/วัน)`];if(si===1)return[`ทำเผ่า ${RC[ri]} V2 - V3`,15,'ระยะเวลาขึ้นอยู่กับเงื่อนไขของแต่ละเผ่า'];if(si===2)return[`หาฟันเฟือง Mirage + เปิดคันโยก (${RC[ri]})`,25,'ต้องมีเผ่า V3 และฆ่าบอส Indra แล้ว'];return[`หาเผ่าเริ่มต้น ${V1[vi][0]}`,V1[vi][1],vi===2?'ต้องทำเควสโดโจเสร็จแล้วเท่านั้น':'พร้อมเริ่มงานทันที']}
+function rd(){
+  sv.innerHTML=SV.map((x,i)=>`<button class="btn ${si===i?'p':''}" onclick="si=${i};rd()">${x}</button>`).join('');
+  ex.innerHTML=si===3?`<span class="sec-t">เลือกเผ่า V1:</span><div class="cg">${V1.map((x,i)=>`<button class="btn ${vi===i?'p':''}" onclick="vi=${i};rd()">${x[0]} (${x[1]}฿)</button>`).join('')}</div>`:`<span class="sec-t">เลือกเผ่า:</span><div class="rg">${RC.map((x,i)=>`<button class="btn ${ri===i?'p':''}" onclick="ri=${i};rd()">${x}</button>`).join('')}</div>${si===0?`<span class="sec-t">จำนวนเทียร์ (1-5 เทียร์):</span><div class="rg">${[1,2,3,4,5].map(t=>`<button class="btn ${ti===t?'p':''}" onclick="ti=${t};rd()">${t} เทียร์ (${t*15}฿)</button>`).join('')}</div>`:''}`;
+  let img=si===3?V1[vi][2]:RC_IMG[ri];
+  pv.innerHTML=`<img src="${img}.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${img}.jpg'}else{this.outerHTML='<div class=wait-box>⏳ รออัพเดตรูปภาพหมวดทำเผ่า</div>'}">`;
+  ck.innerHTML=CK.map((x,i)=>`<button class="btn ck-b ${ci===i?'p':''}" onclick="ci=${i};rd()">${ci===i?'●':'○'} ${x}</button>`).join('');
+  let [nm,p,tm]=get();inf.innerHTML=`💰 ราคาสุทธิ: <b style="color:var(--cr);font-size:16px">${p} ฿</b><br>📌 เงื่อนไข & เวลา: <b>${tm}</b>`;
+}
+function go(){if(!localStorage.ny_u&&localStorage.ny_adm!=='1')return lk();let [n,p]=get(),nm=`${n} [${CK[ci]}]${nt.value.trim()?' ('+nt.value.trim()+')':''}`;C.push({n:nm,p});localStorage.ny_c=JSON.stringify(C);cn.textContent=C.length;pt.textContent='🛒 ตะกร้าสินค้า';pm.textContent=`เพิ่ม "${nm}" (${p}฿) ลงตะกร้าแล้ว!`;pb.innerHTML='<button class="btn p" style="width:100%" onclick="pp.classList.remove(\'on\')">ตกลง</button>';pp.classList.add('on')}rd();
+</script>
